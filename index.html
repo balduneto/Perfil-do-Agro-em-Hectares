@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Safra de Grãos 2024/2025</title>
+    <!-- Carrega Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Carrega Chart.js (para gráficos) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    
+    <!-- Carrega o plugin de rótulos de dados para o Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    
+    <!-- Carrega a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+        }
+        
+        /* Estilo para o botão de aba ativo */
+        .tab-button.active {
+            border-bottom-color: #047857; /* border-emerald-700 */
+            color: #047857; /* text-emerald-700 */
+            font-weight: 600; /* font-semibold */
+        }
+        
+        /* Esconde conteúdo da aba por padrão */
+        .tab-content {
+            display: none;
+        }
+        
+        /* Mostra o conteúdo da primeira aba por padrão */
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Classes de utilidade para animação suave */
+        .transition-all {
+            transition: all 0.3s ease-in-out;
+        }
+        .transform-scale-105 {
+            transform: scale(1.05);
+        }
+
+        /* Estilos do Modal de Análise */
+        .modal {
+            display: none; /* Escondido por padrão */
+            transition: opacity 0.3s ease;
+        }
+        .modal.flex {
+            display: flex;
+        }
+        .modal-content {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .modal.flex .modal-content {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Estilo do botão de análise */
+        .analysis-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 9999px;
+            padding: 0.3rem;
+            color: #4b5563; /* text-gray-600 */
+            transition: all 0.2s ease;
+        }
+        .analysis-button:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            color: #000;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- Bloco de Cabeçalho -->
+        <header class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-emerald-800">
+                Relatório Técnico Interativo: Safra de Grãos 2024/2025
+            </h1>
+            <p class="text-lg text-gray-600 mt-2">
+                Análise da produção, balança comercial e gestão estratégica: Brasil vs. Goiás.
+            </p>
+        </header>
+
+        <!-- Navegação por Abas -->
+        <nav class="flex flex-wrap border-b-2 border-gray-200 mb-8">
+            <button class="tab-button active text-base md:text-lg py-4 px-3 md:px-6 focus:outline-none" data-target="brasil-content">
+                Visão Brasil
+            </button>
+            <button class="tab-button text-base md:text-lg py-4 px-3 md:px-6 focus:outline-none" data-target="goias-content">
+                Visão Goiás
+            </button>
+            <button class="tab-button text-base md:text-lg py-4 px-3 md:px-6 focus:outline-none" data-target="balanca-go-content">
+                Balança Comercial (GO)
+            </button>
+            <button class="tab-button text-base md:text-lg py-4 px-3 md:px-6 focus:outline-none" data-target="insights-content">
+                Análise e Gestão (GO)
+            </button>
+        </nav>
+
+        <!-- Conteúdo das Abas -->
+        <main>
+            <!-- ============================== -->
+            <!-- ====== ABA 1: VISÃO BRASIL ====== -->
+            <!-- ============================== -->
+            <section id="brasil-content" class="tab-content active">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- KPI 1: Área Total -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Área Total Cultivada (Grãos)</span>
+                        <span class="text-5xl font-extrabold text-blue-800 mt-2">81,67</span>
+                        <span class="text-2xl font-semibold text-blue-700">Milhões de Hectares</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: Área Total do Brasil"
+                                data-analysis="Este número (81,67M ha) representa o agregado de todas as culturas de grãos (incluindo caroço de algodão, na metodologia Conab) nas 1ª, 2ª e 3ª safras. Consolida o país como segundo maior produtor mundial (atrás dos EUA) e maior exportador de soja."
+                                data-source="Conab, 7º Levantamento (Abril/2025), Tabela 1.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                    
+                    <!-- KPI 2: Produção Estimada -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Produção Nacional Estimada</span>
+                        <span class="text-5xl font-extrabold text-blue-800 mt-2">300</span>
+                        <span class="text-2xl font-semibold text-blue-700">Milhões de Toneladas</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: Volume de Produção"
+                                data-analysis="A estimativa de 300 milhões de toneladas para 2024/25 (com 162M t de Soja e 115M t de Milho) reflete um forte ganho de produtividade. Nos últimos 10 anos, a produção cresceu 33% com um aumento de apenas 14% na área, demonstrando a intensificação tecnológica da agricultura nacional."
+                                data-source="Embrapa; Conab; Forbes Agro (2024).">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- KPI 3: Cultura Dominante -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Cultura Dominante (Soja)</span>
+                        <span class="text-5xl font-extrabold text-blue-800 mt-2">58,18%</span>
+                        <span class="text-2xl font-semibold text-blue-700">da Área Total (47,5M ha)</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: O Império da Soja"
+                                data-analysis="A soja ocupa quase 6 de cada 10 hectares de grãos no Brasil. Esta concentração massiva é o motor da agricultura nacional, ditando o calendário (a 1ª safra), a logística e a balança comercial. O Milho 2ª safra (26,10% da área) só existe em sua escala atual porque é plantado *após* a colheita da soja."
+                                data-source="Conab, 7º Levantamento (Abril/2025), Tabela 1.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Proporção de Área -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg relative">
+                        <h2 class="text-xl font-bold mb-4 text-gray-700">Proporção da Área Plantada (Brasil 2024/25)</h2>
+                        <p class="text-sm text-gray-600 mb-4">
+                            O complexo Soja/Milho soma <span class="font-bold text-blue-800">84,28%</span>
+                            de toda a área de grãos do país (81,67M ha).
+                        </p>
+                        <div class="h-96">
+                            <canvas id="brasilBarChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 text-right">Fonte: Conab — Boletim da Safra de Grãos 24/25, Tabela 1 (7º Lev., Abril/2025)</p>
+                        <button class="analysis-button" 
+                                data-title="Análise: O Mix de Culturas do Brasil"
+                                data-analysis="Este gráfico é o 'DNA' da safra brasileira. A dominância esmagadora de Soja (58,18%) e Milho (26,10%) define o sistema produtivo. As demais culturas (Feijão, Trigo, Algodão, Arroz, Sorgo) são cruciais para a segurança alimentar e cadeias têxteis/energéticas, mas ocupam nichos específicos. O Sorgo (1,84%) e o Arroz (2,11%), embora pequenos na média nacional, são estratégicos em estados como Goiás e Rio Grande do Sul, respectivamente."
+                                data-source="Conab, 7º Levantamento (Abril/2025), Tabela 1.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- Balança Comercial Brasil -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg relative">
+                        <h2 class="text-xl font-bold mb-4 text-gray-700">Balança Comercial (Brasil)</h2>
+                        <p class="text-sm text-gray-600 mb-6">
+                            A exportação de grãos é o pilar do superávit comercial brasileiro.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <!-- Soja -->
+                            <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                                <h3 class="font-bold text-lg text-blue-800">Exportação (Complexo Soja)</h3>
+                                <p class="text-blue-700">
+                                    <span class="font-bold text-2xl">US$ 4,3 bi</span> / <span class="font-bold text-2xl">11,0 mi t</span>
+                                </p>
+                                <p class="text-sm text-blue-600">Período: Jan-Fev/2025</p>
+                            </div>
+                            
+                            <!-- Milho -->
+                            <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg">
+                                <h3 class="font-bold text-lg text-amber-800">Exportação (Milho Grão)</h3>
+                                <p class="text-amber-700">
+                                    <span class="font-bold text-2xl">US$ 1,1 bi</span> / <span class="font-bold text-2xl">5,0 mi t</span>
+                                </p>
+                                <p class="text-sm text-amber-600">Período: Jan-Fev/2025</p>
+                            </div>
+                        </div>
+
+                         <button class="analysis-button" 
+                                data-title="Análise: Balança Comercial (Brasil)"
+                                data-analysis="DESTINOS: A China continua sendo o principal destino da soja em grão. No óleo, Índia e Bangladesh ganharam peso no início de 2025. No milho, os destinos são mais diversificados, incluindo Irã, Egito e Ásia. IMPORTAÇÕES: O Brasil, paradoxalmente, importou soja (≈800 mil t em 2024) e milho (≈1,6 mi t proj. 2024) para atender demandas de moagem e indústria, quase exclusivamente do Paraguai, por questões de logística e custo."
+                                data-source="Portal Goiás (Abril/2025); maissoja.com.br; noticiasagricolas.com.br (2024).">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================= -->
+            <!-- ====== ABA 2: VISÃO GOIÁS ====== -->
+            <!-- ============================= -->
+            <section id="goias-content" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- KPI Goiás 1: Área Total -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Área Total Cultivada (Goiás - Grãos)</span>
+                        <span class="text-5xl font-extrabold text-emerald-800 mt-2">7,46</span>
+                        <span class="text-2xl font-semibold text-emerald-700">Milhões de Hectares</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: Área Total de Goiás"
+                                data-analysis="Com 7,46 milhões de hectares (safra 2024/25), Goiás se consolida como o 4º maior produtor nacional. Este número é fundamental pois, diferente de estados como o Paraná, a área goiana é majoritariamente de 'safrinha' (2ª safra). Isso significa que a tecnologia e a gestão do risco climático são ainda mais críticas, pois a janela de plantio pós-soja é o fator limitante."
+                                data-source="Conab, 7º Levantamento (Abril/2025).">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                    
+                    <!-- KPI Goiás 2: Produção Total -->
+                     <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Produção Total (Goiás - Grãos)</span>
+                        <span class="text-5xl font-extrabold text-emerald-800 mt-2">33,3</span>
+                        <span class="text-2xl font-semibold text-emerald-700">Milhões de Toneladas</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: Volume de Produção (Goiás)"
+                                data-analysis="A produção goiana de 33,3 milhões de toneladas é liderada pela Soja (16,9M t) e pelo Milho (13,0M t). O Sorgo (1,5M t) se destaca como 3ª cultura, mostrando um leve crescimento (+2,1%) em 2024, apesar das quedas nas culturas principais devido ao clima. O Algodão teve um crescimento expressivo (+26,2%)."
+                                data-source="Relatório Conjuntural da Economia Goiana 2024 (IMB-GO); IBGE/SEAPA-GO.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- KPI Goiás 3: Mix Estrutural -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Destaque Estrutural (Mix)</span>
+                        <span class="text-5xl font-extrabold text-emerald-800 mt-2">~96,4%</span>
+                        <span class="text-2xl font-semibold text-emerald-700">Soja + Milho + Sorgo</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: A Tríade de Goiás"
+                                data-analysis="Este é o dado mais importante para entender a agricultura goiana. Quase toda a área de grãos do estado é ocupada por apenas três culturas (Soja ~68%, Milho ~24%, Sorgo ~7%). Diferente do Brasil (onde o Sorgo tem 1,84%), em Goiás o Sorgo é um pilar estratégico. Ele não é uma cultura menor; é a principal ferramenta de gestão de risco (resistência à seca) e matéria-prima vital para as usinas de etanol."
+                                data-source="IBGE/LSPA (Leitura Estrutural); Conab (Total de Área).">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    <!-- Gráfico de Proporção (Donut) -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg relative">
+                        <h2 class="text-xl font-bold mb-1 text-gray-700">Proporção da Área Plantada (Goiás - Estimativa)</h2>
+                        <p class="text-sm text-gray-600 mb-4">
+                            O gráfico usa os pontos médios das faixas realistas (Soja ~68%, Milho ~24%, Sorgo ~7%) 
+                            para ilustrar a estrutura produtiva do estado (Total: 7,46M ha).
+                        </p>
+                        <div class="h-80 w-full flex justify-center">
+                            <canvas id="goiasDonutChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 text-center">
+                            <strong>Faixas de Referência:</strong> Soja (~66%-70%), Milho (~22%-26%), Sorgo (~6%-9%).
+                            <br>Fonte: Conab (Safra 2024/25 – Goiás); IBGE/PAM 2024; SEAPA-GO.
+                        </p>
+                        <button class="analysis-button" 
+                                data-title="Análise: O Mix de Goiás (Visual)"
+                                data-analysis="A Soja (~68% / 5.2M ha) é a 'preparadora' do terreno. O Milho (~24% / 1.8M ha) é o 'sucessor' principal, plantado logo após. O Sorgo (~7% / 0.5M ha) é o 'seguro': entra nas áreas onde a janela de plantio do milho já fechou, ou onde o risco de seca (veranico) é maior. Essa estrutura tripartite é o que permite a Goiás ter alta produção em um regime climático mais desafiador que o Sul do país."
+                                data-source="Conab / IBGE-LSPA, Safra 2024/25.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- Municípios-Chave -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg relative">
+                        <h2 class="text-xl font-bold mb-4 text-gray-700">Top 5 Municípios Produtores (Goiás)</h2>
+                        <p class="text-sm text-gray-600 mb-6">
+                            Ranking por Valor Bruto da Produção (VBP). A produção se concentra fortemente no Sudoeste Goiano.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center bg-gray-50 p-3 rounded-lg">
+                                <span class="text-2xl font-bold text-emerald-700 w-10">1º</span>
+                                <div class="ml-4">
+                                    <h3 class="font-bold text-lg text-emerald-800">Cristalina</h3>
+                                    <span class="text-sm font-semibold text-gray-600">R$ 5,1 Bilhões</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-50 p-3 rounded-lg">
+                                <span class="text-2xl font-bold text-emerald-700 w-10">2º</span>
+                                <div class="ml-4">
+                                    <h3 class="font-bold text-lg text-emerald-800">Rio Verde</h3>
+                                    <span class="text-sm font-semibold text-gray-600">R$ 4,9 Bilhões</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-50 p-3 rounded-lg">
+                                <span class="text-2xl font-bold text-emerald-700 w-10">3º</span>
+                                <div class="ml-4">
+                                    <h3 class="font-bold text-lg text-emerald-800">Jataí</h3>
+                                    <span class="text-sm font-semibold text-gray-600">R$ 3,8 Bilhões</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-50 p-3 rounded-lg">
+                                <span class="text-2xl font-bold text-emerald-700 w-10">4º</span>
+                                <div class="ml-4">
+                                    <h3 class="font-bold text-lg text-emerald-800">Mineiros</h3>
+                                    <span class="text-sm font-semibold text-gray-600">R$ 3,1 Bilhões</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-50 p-3 rounded-lg">
+                                <span class="text-2xl font-bold text-emerald-700 w-10">5º</span>
+                                <div class="ml-4">
+                                    <h3 class="font-bold text-lg text-emerald-800">Montividiu</h3>
+                                    <span class="text-sm font-semibold text-gray-600">R$ 2,8 Bilhões</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="analysis-button" 
+                                data-title="Análise: A Geografia da Riqueza"
+                                data-analysis="O Sudoeste Goiano (Rio Verde, Jataí, Mineiros, Montividiu) domina o VBP devido à combinação de terra plana (mecanização), logística (BR-060, ferrovias) e, o mais importante, demanda industrial. As usinas de etanol de milho/sorgo criaram um mercado consumidor local massivo. Cristalina, no Entorno do DF, se destaca pelo VBP elevado devido ao uso intensivo de irrigação (pivôs) para culturas de alto valor, além de soja e milho."
+                                data-source="IBGE/PAM 2024; SEAPA-GO; Portal Goiás.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================================= -->
+            <!-- ====== ABA 3: BALANÇA COMERCIAL (GO) ====== -->
+            <!-- ======================================= -->
+            <section id="balanca-go-content" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- KPI GO 1: Ranking Soja -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Ranking Nacional (Exportação)</span>
+                        <span class="text-5xl font-extrabold text-emerald-800 mt-2">4º</span>
+                        <span class="text-2xl font-semibold text-emerald-700">em Complexo Soja (8,1% do valor)</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: Goiás Exportador de Soja"
+                                data-analysis="Goiás é o 4º maior exportador do complexo soja (grão, farelo e óleo) do país, respondendo por 8,1% do valor nacional (US$ 356,0 milhões) no primeiro bimestre de 2025. O mix de exportação é 66,9% Soja em grão, 26,1% Farelo e 7,0% Óleo."
+                                data-source="Portal Goiás; SEAPA-GO | Agro em Dados (Abril/2025). Período: Jan-Fev/2025.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- KPI GO 2: Ranking Milho -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center relative">
+                        <span class="text-sm font-medium text-gray-500">Ranking Nacional (Exportação)</span>
+                        <span class="text-5xl font-extrabold text-emerald-800 mt-2">3º</span>
+                        <span class="text-2xl font-semibold text-emerald-700">em Milho em Grão (13,7% do valor)</span>
+                        <button class="analysis-button" 
+                                data-title="Análise: Goiás Exportador de Milho"
+                                data-analysis="Goiás se destaca como 3º maior exportador de milho do Brasil, com 13,7% do valor nacional (US$ 151,0 milhões) no primeiro bimestre de 2025. Este desempenho é impulsionado pela forte produção de 2ª safra e pela logística favorável para exportação."
+                                data-source="Portal Goiás; SEAPA-GO | Agro em Dados (Abril/2025). Período: Jan-Fev/2025.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    <!-- Destinos Soja GO -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg relative">
+                        <h2 class="text-xl font-bold mb-1 text-gray-700">Principais Destinos (Complexo Soja - GO)</h2>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Volume Total (Jan-Fev/25): <span class="font-bold">883,2 mil toneladas</span>.
+                        </p>
+                        <div class="h-80 w-full flex justify-center">
+                            <canvas id="goiasSojaChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 text-center">
+                            Fonte: SEAPA-GO | Agro em Dados (Abril/2025).
+                        </p>
+                        <button class="analysis-button" 
+                                data-title="Análise: Destinos da Soja (Goiás)"
+                                data-analysis="A China é a compradora dominante (61,8% do valor, 552,2 mil t), focada no grão para esmagamento. A Polônia (7,4%, 76,7 mil t) se destaca como porta de entrada para a União Europeia, provavelmente importando farelo. Indonésia, Índia e Vietnã completam o Top 5, mostrando diversificação para o Sudeste Asiático."
+                                data-source="Portal Goiás; SEAPA-GO | Agro em Dados (Abril/2025). Período: Jan-Fev/2025.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- Destinos Milho GO -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg relative">
+                        <h2 class="text-xl font-bold mb-1 text-gray-700">Principais Destinos (Milho em Grão - GO)</h2>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Volume Total (Jan-Fev/25): <span class="font-bold">692,1 mil toneladas</span>.
+                        </p>
+                        <div class="h-80 w-full flex justify-center">
+                            <canvas id="goiasMilhoChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 text-center">
+                            Fonte: SEAPA-GO | Agro em Dados (Abril/2025).
+                        </p>
+                         <button class="analysis-button" 
+                                data-title="Análise: Destinos do Milho (Goiás)"
+                                data-analysis="O Irã é o principal destino (50,9% do valor, 338,6 mil t), consolidando-se como um parceiro estratégico para o milho brasileiro (usado principalmente para ração animal). O Egito (16,6%) é outro grande comprador no Oriente Médio. Bangladesh, Vietnã e Taiwan (Formosa) demonstram a forte penetração do milho goiano no mercado asiático."
+                                data-source="Portal Goiás; SEAPA-GO | Agro em Dados (Abril/2025). Período: Jan-Fev/2025.">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- =================================== -->
+            <!-- ====== ABA 4: ANÁLISE E GESTÃO (GO) ====== -->
+            <!-- =================================== -->
+            <section id="insights-content" class="tab-content">
+                <h2 class="text-2xl font-bold mb-6 text-gray-700">Análise Estratégica e Gestão na Prática (Visão Goiás)</h2>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-6 relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Tendências e Desafios (Goiás)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border-l-4 border-emerald-500 pl-4">
+                            <h4 class="font-bold">Crescimento e Produtividade</h4>
+                            <p class="text-sm text-gray-600">Área +17% (2019-24). Produtividade Soja +12% e Milho +15% no período, impulsionada por agricultura de precisão e biotecnologia.</p>
+                        </div>
+                         <div class="border-l-4 border-amber-500 pl-4">
+                            <h4 class="font-bold">Diversificação e Sustentabilidade</h4>
+                            <p class="text-sm text-gray-600">Sorgo ganha espaço pela resistência à seca. Crescimento da integração Lavoura-Pecuária-Floresta (ILPF) e retomada do Algodão no Sudoeste.</p>
+                        </div>
+                         <div class="border-l-4 border-red-500 pl-4">
+                            <h4 class="font-bold">Desafios e Volatilidade</h4>
+                            <p class="text-sm text-gray-600">Oscilações climáticas (El Niño/La Niña) afetaram margens em 2024. Logística rodoviária ainda é um gargalo. Mercado depende da demanda da China e Europa.</p>
+                        </div>
+                    </div>
+                     <button class="analysis-button" 
+                            data-title="Análise: Tendências Estratégicas"
+                            data-analysis="Goiás demonstra forte ganho de produtividade, acima da média nacional, devido à alta adoção de tecnologia. O futuro aponta para a intensificação da ILPF (Integração Lavoura-Pecuária-Floresta) e a verticalização da produção (etanol, ração), mas o estado permanece vulnerável a gargalos logísticos e à volatilidade climática e de câmbio."
+                            data-source="Embrapa Cerrados; Relatório Conjuntural da Economia Goiana 2024 (IMB-GO).">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </button>
+                </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Insight 1: Logística e Armazenagem -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-600 transform hover:shadow-2xl hover:scale-105 transition-all">
+                        <div class="flex items-center mb-3">
+                            <svg class="w-8 h-8 text-blue-800 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h18c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2h-2"/><path d="M5 18v-2h14v2"/><path d="M19 12V6h-4v6h4z"/><path d="M9 12V6H5v6h4z"/></svg>
+                            <h3 class="text-xl font-bold text-blue-800">1. Logística e Armazenagem</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            O planejamento de capacidade deve ser focado em dois picos claros:
+                        </p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700 space-y-1">
+                            <li><strong>Pico 1 (Soja):</strong> Colheita concentrada no 1º Trimestre.</li>
+                            <li><strong>Pico 2 (Milho/Sorgo):</strong> Colheita da 2ª safra no 3º Trimestre.</li>
+                        </ul>
+                        <p class="mt-2 text-sm font-semibold text-blue-700">A gestão de silos e frete deve ser otimizada para esses dois momentos distintos do ano.</p>
+                    </div>
+
+                    <!-- Insight 2: Portfólio de Insumos -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-amber-600 transform hover:shadow-2xl hover:scale-105 transition-all">
+                        <div class="flex items-center mb-3">
+                            <svg class="w-8 h-8 text-amber-800 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 16.9c-1.3-1.3-1.3-3.5 0-4.8s3.5-1.3 4.8 0"/><path d="M16.9 21.5c-1.3-1.3-1.3-3.5 0-4.8s3.5-1.3 4.8 0"/><path d="M2 2l1.6 1.6c-1.3 1.3-1.3 3.5 0 4.8s3.5 1.3 4.8 0L10 10"/><path d="m14 14 1.6 1.6c-1.3 1.3-1.3 3.5 0 4.8s3.5 1.3 4.8 0L22 22"/><path d="M7.1 12.1c-1.3-1.3-1.3-3.5 0-4.8s3.5-1.3 4.8 0"/></svg>
+                            <h3 class="text-xl font-bold text-amber-800">2. Portfólio de Insumos</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            A receita principal vem de Soja e Milho. Porém, o Sorgo (~7% da área) não pode ser negligenciado.
+                        </p>
+                         <p class="mt-4 font-semibold text-amber-900">
+                            O Sorgo é a cultura <span class="font-bold">anticíclica</span>: ele estabiliza a receita e ocupa a janela pós-soja
+                            em áreas com maior risco hídrico, sendo o "seguro" de rentabilidade do produtor.
+                        </p>
+                    </div>
+
+                    <!-- Insight 3: Seguro e Risco Climático -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-600 transform hover:shadow-2xl hover:scale-105 transition-all">
+                         <div class="flex items-center mb-3">
+                            <svg class="w-8 h-8 text-red-800 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7.1 7.1 0 0 0 7.1-7.1 7.1 7.1 0 0 0-1-3.4 7.1 7.1 0 0 0-12.2 0 7.1 7.1 0 0 0-1 3.4A7.1 7.1 0 0 0 12 22z"/><path d="M12 11V2"/><path d="m4.9 4.9 1.4 1.4"/><path d="M17.7 6.3 19.1 4.9"/><path d="M2 11h2"/><path d="M20 11h2"/></svg>
+                            <h3 class="text-xl font-bold text-red-800">3. Seguro e Risco Climático</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            O mix de Goiás (Soja 68% / Milho 24% / Sorgo 7%) é a ferramenta para calibrar
+                            MCR (Manual de Crédito Rural) e PSR (Programa de Subvenção ao Risco).
+                        </p>
+                        <p class="mt-4 font-semibold text-red-900">
+                           O Sorgo (6-9% da área) é o principal <span class="font-bold">amortecedor de risco</span> em microrregiões
+                           suscetíveis a "veranicos" (períodos de seca no meio da estação chuvosa).
+                        </p>
+                    </div>
+
+                    <!-- Insight 4: Comercialização -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-emerald-700 transform hover:shadow-2xl hover:scale-105 transition-all">
+                        <div class="flex items-center mb-3">
+                            <svg class="w-8 h-8 text-emerald-800 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <h3 class="text-xl font-bold text-emerald-800">4. Comercialização</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            A estratégia de hedge (proteção de preço) e acompanhamento de bases locais
+                            deve priorizar Soja e Milho.
+                        </p>
+                        <p class="mt-4 font-semibold text-emerald-900">
+                           O Sorgo exige uma estratégia de escoamento dedicada,
+                           com contratos focados em dois mercados-chave em Goiás:
+                           <strong>ração animal</strong> e, o principal, <strong>usinas de etanol</strong>.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé de Fontes -->
+        <footer class="mt-12 border-t pt-6">
+            <h3 class="text-lg font-semibold text-gray-700 mb-4">Fontes de Referência Principais</h3>
+            <ul class="text-xs text-gray-600 space-y-1 list-disc list-inside">
+                <li>Conab – Boletim da Safra de Grãos 2024/25 (7º Levantamento, Abril/2025)</li>
+                <li>SEAPA-GO / IMB-GO – Relatório Conjuntural da Economia Goiana (2024)</li>
+                <li>SEAPA-GO | Agro em Dados – Exportações (Abril/2025, referente a Jan-Fev/2025)</li>
+                <li>IBGE – Produção Agrícola Municipal (PAM 2024) / SIDRA</li>
+                <li>Embrapa – Portal Grãos e Produção Agropecuária (2024)</li>
+                <li>Forbes Agro (2024) – “Produção de Grãos atingirá 379 milhões t nos próximos 10 anos”</li>
+                <li>MAPA/Agrostat & Sumários Executivos (Secex/Comex Stat)</li>
+            </ul>
+        </footer>
+    </div>
+
+    <!-- Modal de Análise (Estrutura) -->
+    <div id="analysisModal" class="modal fixed inset-0 bg-black bg-opacity-75 items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-2xl">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-xl font-bold text-gray-800" id="modalTitle"></h3>
+                <button id="closeModal" class="text-2xl font-bold text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <div class="mt-4 text-gray-700 text-base" id="modalBody">
+            </div>
+            <div class="mt-6 text-xs text-gray-500 font-medium" id="modalSource">
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Registra o plugin de datalabels globalmente
+        Chart.register(ChartDataLabels);
+
+        // Configurações globais do Chart.js
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.plugins.datalabels.color = '#ffffff';
+        Chart.defaults.plugins.datalabels.anchor = 'end';
+        Chart.defaults.plugins.datalabels.align = 'start';
+        Chart.defaults.plugins.datalabels.offset = -10;
+        Chart.defaults.plugins.datalabels.font = {
+            weight: 'bold',
+            size: 12
+        };
+
+        // Lógica de Navegação por Abas
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // --- Lógica das Abas ---
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove 'active' de todos os botões e conteúdos
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Adiciona 'active' ao botão clicado e ao conteúdo correspondente
+                    button.classList.add('active');
+                    document.getElementById(button.dataset.target).classList.add('active');
+                });
+            });
+
+            // --- Inicializa os Gráficos ---
+            createBrasilBarChart();
+            createGoiasDonutChart();
+            createGoiasSojaChart();
+            createGoiasMilhoChart();
+
+            // --- Lógica do Modal de Análise ---
+            const modal = document.getElementById('analysisModal');
+            const modalContent = modal.querySelector('.modal-content');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const modalSource = document.getElementById('modalSource');
+            const closeModal = document.getElementById('closeModal');
+
+            document.querySelectorAll('.analysis-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    modalTitle.textContent = button.dataset.title;
+                    modalBody.textContent = button.dataset.analysis;
+                    modalSource.textContent = "Fonte: " + button.dataset.source;
+                    modal.classList.add('flex');
+                });
+            });
+
+            const closeAllModal = () => {
+                modal.classList.remove('flex');
+            };
+
+            closeModal.addEventListener('click', closeAllModal);
+            modal.addEventListener('click', (e) => {
+                // Fecha se clicar fora do conteúdo
+                if (e.target === modal) {
+                    closeAllModal();
+                }
+            });
+            
+        });
+
+        // Gráfico de Barras - Proporção de Área Brasil
+        function createBrasilBarChart() {
+            const ctx = document.getElementById('brasilBarChart').getContext('2d');
+            
+            const data = {
+                labels: ['Soja', 'Milho (Total)', 'Feijão (Total)', 'Trigo', 'Algodão (Caroço)', 'Arroz', 'Sorgo', 'Demais Culturas'],
+                datasets: [{
+                    label: 'Proporção da Área (%)',
+                    data: [58.18, 26.10, 3.50, 3.40, 2.55, 2.11, 1.84, 2.32],
+                    backgroundColor: (context) => {
+                        const value = context.raw;
+                        if (value > 50) return '#059669'; // emerald-600
+                        if (value > 20) return '#F59E0B'; // amber-500
+                        return '#3B82F6'; // blue-500
+                    },
+                    borderColor: (context) => {
+                        const value = context.raw;
+                        if (value > 50) return '#047857'; // emerald-700
+                        if (value > 20) return '#D97706'; // amber-600
+                        return '#2563EB'; // blue-600
+                    },
+                    borderWidth: 1,
+                    borderRadius: 4,
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y', // Gráfico de barras horizontal para melhor leitura
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Proporção Percentual (%) da Área Total'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.raw) {
+                                        label += context.raw.toFixed(2) + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        datalabels: {
+                            color: '#1F2937', // gray-800
+                            anchor: 'end',
+                            align: 'end',
+                            offset: 8,
+                            font: {
+                                weight: 'bold',
+                                size: 12
+                            },
+                            formatter: (value) => {
+                                return value.toFixed(2) + '%';
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de Donut - Proporção Goiás
+        function createGoiasDonutChart() {
+            const ctx = document.getElementById('goiasDonutChart').getContext('2d');
+            
+            const data = {
+                // Faixas: Soja (~68%), Milho (~24%), Sorgo (~7%), Outros (~1%)
+                labels: ['Soja (~68%)', 'Milho (~24%)', 'Sorgo (~7%)', 'Outros (~1%)'],
+                datasets: [{
+                    label: 'Proporção da Área (Estimativa)',
+                    data: [68.0, 24.0, 7.0, 1.0],
+                    backgroundColor: [
+                        '#059669', // emerald-600 (Soja)
+                        '#F59E0B', // amber-500 (Milho)
+                        '#EF4444', // red-500 (Sorgo)
+                        '#6B7280'  // gray-500 (Outros)
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        datalabels: {
+                            color: '#ffffff',
+                            anchor: 'center',
+                            align: 'center',
+                            offset: 0,
+                            font: {
+                                weight: 'bold',
+                                size: 16
+                            },
+                            formatter: (value) => {
+                                return value.toFixed(1) + '%';
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- Novos Gráficos da Balança Comercial ---
+
+        // Gráfico Donut - Destinos Soja Goiás
+        function createGoiasSojaChart() {
+            const ctx = document.getElementById('goiasSojaChart').getContext('2d');
+            // CORREÇÃO: Calcule 'outros' como um número. O .toFixed(1) o transformava em string, causando o erro no formatador.
+            const outros = 100 - 61.8 - 7.4 - 5.9 - 5.4 - 3.6;
+            
+            const data = {
+                labels: ['China', 'Polônia', 'Indonésia', 'Índia', 'Vietnã', 'Outros'],
+                datasets: [{
+                    label: 'Participação no Valor (%)',
+                    data: [61.8, 7.4, 5.9, 5.4, 3.6, outros],
+                    backgroundColor: [
+                        '#DC2626', // red-600 (China)
+                        '#E11D48', // rose-600 (Polônia)
+                        '#F59E0B', // amber-500
+                        '#EA580C', // orange-600
+                        '#059669', // emerald-600
+                        '#6B7280'  // gray-500
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'pie', // Torta é melhor para % de destinos
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        datalabels: {
+                            color: '#ffffff',
+                            font: { weight: 'bold', size: 12 },
+                            formatter: (value) => value > 5 ? value.toFixed(1) + '%' : '',
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico Donut - Destinos Milho Goiás
+        function createGoiasMilhoChart() {
+            const ctx = document.getElementById('goiasMilhoChart').getContext('2d');
+            // CORREÇÃO: Calcule 'outros' como um número. O .toFixed(1) o transformava em string, causando o erro no formatador.
+            const outros = 100 - 50.9 - 16.6 - 7.4 - 7.0 - 6.6;
+
+            const data = {
+                labels: ['Irã', 'Egito', 'Bangladesh', 'Vietnã', 'Taiwan', 'Outros'],
+                datasets: [{
+                    label: 'Participação no Valor (%)',
+                    data: [50.9, 16.6, 7.4, 7.0, 6.6, outros],
+                    backgroundColor: [
+                        '#1D4ED8', // blue-700 (Irã)
+                        '#059669', // emerald-600 (Egito)
+                        '#D97706', // amber-600
+                        '#DB2777', // pink-600
+                        '#9333EA', // purple-600
+                        '#6B7280'  // gray-500
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'pie',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        datalabels: {
+                             color: '#ffffff',
+                            font: { weight: 'bold', size: 12 },
+                            formatter: (value) => value > 5 ? value.toFixed(1) + '%' : '',
+                        }
+                    }
+                }
+            });
+        }
+
+    </script>
+
+</body>
+</html>
+
